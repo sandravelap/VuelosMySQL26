@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="JpaBuddyIdeaProjectConfig">
+    <option name="reLastEntityCreationPackage" value="src/main/java/entities" />
+    <option name="reverseEngineeringLastDbConnectionId" value="b751e09a-9797-4800-bfc1-b02f09ecc758" />
+  </component>
   <component name="PersistenceUnitSettings">
     <persistence-units>
       <persistence-unit moduleName="VuelosMySQL26" name="default" framework="JPA" ormUnit="VuelosMySQL26:default" defaultDataSourceId="b751e09a-9797-4800-bfc1-b02f09ecc758" />
