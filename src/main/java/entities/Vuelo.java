@@ -11,7 +11,7 @@ import java.util.Set;
 public class Vuelo {
     @Id
     @Column(name = "IDENTIFICADOR", nullable = false, length = 10)
-    private String identificador;
+    private String id;
 
     @Column(name = "AEROPUERTO_ORIGEN", length = 10)
     private String aeropuertoOrigen;
@@ -31,12 +31,12 @@ public class Vuelo {
     @OneToMany(mappedBy = "vueloIdentificador")
     private Set<Tripulacion> tripulacions = new LinkedHashSet<>();
 
-    public String getIdentificador() {
-        return identificador;
+    public String getId() {
+        return id;
     }
 
-    public void setIdentificador(String identificador) {
-        this.identificador = identificador;
+    public void setId(String id) {
+        this.id = id;
     }
 
     public String getAeropuertoOrigen() {

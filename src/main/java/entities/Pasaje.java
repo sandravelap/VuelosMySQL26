@@ -5,15 +5,15 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "PASAJE")
 public class Pasaje {
-    @EmbeddedId
-    private PasajeId id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ID", nullable = false)
+    private Integer id;
 
-    @MapsId("pasajeroCod")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "PASAJERO_COD", nullable = false)
     private Pasajero pasajeroCod;
 
-    @MapsId("identificador")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "IDENTIFICADOR", nullable = false)
     private Vuelo identificador;
@@ -27,11 +27,11 @@ public class Pasaje {
     @Column(name = "PVP")
     private Float pvp;
 
-    public PasajeId getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(PasajeId id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
