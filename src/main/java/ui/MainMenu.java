@@ -3,6 +3,7 @@ package ui;
 import dtos.PasajeDTO;
 import dtos.TripulacionDTO;
 import myLib.UserMethods;
+import services.PasajeServices;
 import services.PasajeroServices;
 import services.VueloServices;
 
@@ -35,6 +36,7 @@ public class MainMenu {
         UserMethods userMethods = new UserMethods();
         VueloServices vueloServices = new VueloServices();
         PasajeroServices pasajeroServices = new PasajeroServices();
+        PasajeServices pasajeServices = new PasajeServices();
         switch(option){
             case "0" -> exitMenu = true;
             case "1" -> {
@@ -77,8 +79,10 @@ public class MainMenu {
                     nombrePasajero = userMethods.requestString("Introduce el nombre del pasajero: ");
                 }
                 pasaje.setNombrePasajero(nombrePasajero);
-                userMethods.myPrinter("hecho.");
-
+                userMethods.myPrinter("Pasaje seleccionado correctamente.");
+                pasaje = pasajeServices.selectPasaje(pasaje);
+                PasajeMenu pasajeMenu = new PasajeMenu();
+                pasajeMenu.showMenu(pasaje);
             }
             case "3" -> {
 

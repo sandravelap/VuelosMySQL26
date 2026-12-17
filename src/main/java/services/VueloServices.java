@@ -20,7 +20,7 @@ public class VueloServices {
         for (Tripulacion tripulante : tripulantesEntity){
             aux = new TripulacionDTO();
             aux.setPuesto(tripulante.getPuesto());
-            aux.setNombre(tripulante.getPersonalCodigo().getNombre());
+            aux.setNombre(tripulante.getPersonal().getNombre());
             tripulantes.add(aux);
         }
         return tripulantes;

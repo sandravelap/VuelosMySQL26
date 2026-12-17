@@ -173,4 +173,40 @@ public class UserMethods {
         }
         return date;
     }
+
+    public Short requestShort(String message) {
+        boolean shortOK = false;
+        Short shortUser = 0;
+        Scanner sc = new Scanner(System.in);
+        myPrinter(message);
+        while(!shortOK) {
+            try {
+                shortUser = sc.nextShort();
+                shortOK = true;
+            } catch (InputMismatchException e) {
+                myPrinter("Wrong short. \nIntroduce an integer:");
+                sc = null;
+                sc = new Scanner(System.in);
+            }
+        }
+        return shortUser;
+    }
+
+    public Float requestFloat(String message) {
+        boolean shortOK = false;
+        Float floatUser = 0.0F;
+        Scanner sc = new Scanner(System.in);
+        myPrinter(message);
+        while(!shortOK) {
+            try {
+                floatUser = sc.nextFloat();
+                shortOK = true;
+            } catch (InputMismatchException e) {
+                myPrinter("Wrong float. \nIntroduce an integer:");
+                sc = null;
+                sc = new Scanner(System.in);
+            }
+        }
+        return floatUser;
+    }
 }

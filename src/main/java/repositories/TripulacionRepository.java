@@ -7,7 +7,6 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Query;
 
 import java.util.List;
-import java.util.Set;
 
 public class TripulacionRepository {
     EntityManagerFactory emf = EmfSingleton.getInstance().getEmf();
@@ -15,7 +14,7 @@ public class TripulacionRepository {
         List<Tripulacion> tripuVuelo;
         //empezamos nuestro contexto
         EntityManager em = emf.createEntityManager();
-        Query selectTripuVuelo = em.createQuery("SELECT t FROM Vuelo v JOIN v.tripulacions t WHERE v.id = :idVuelo" );
+        Query selectTripuVuelo = em.createQuery("SELECT t FROM Vuelo v JOIN v.tripulacion t WHERE v.id = :idVuelo" );
         selectTripuVuelo.setParameter("idVuelo", codVuelo);
         tripuVuelo = (List<Tripulacion>) selectTripuVuelo.getResultList();
         em.close();
