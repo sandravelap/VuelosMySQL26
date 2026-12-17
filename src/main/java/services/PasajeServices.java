@@ -35,4 +35,9 @@ public class PasajeServices {
         }
         return mensaje;
     }
+
+    public void borrarPasaje(PasajeDTO pasaje) {
+        PasajeRepositorio pasajeRepositorio = new PasajeRepositorio();
+        pasajeRepositorio.borrarPasajeEntity(pasaje);
+    }
 }
